@@ -11,16 +11,20 @@
   <meta property="og:image" content="https://hic-shi.github.io/characterstable/icon.png">
   <meta property="og:site_name" content="HIC_SHI Tool">
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
     :root {
       --bg-body: #f4f4f4;
-      --bg-card: #b8b8b8;
+      --bg-card: #ffffff;
       --border-color: #1a1a1a;
       --text-color: #1a1a1a;
-      --accent-bg: #1a1a1a;
-      --accent-text: #ffffff;
+      --muted-color: #555555;
       --line: 2px solid var(--border-color);
+      --radius-card: 18px;
     }
 
     body {
@@ -31,7 +35,6 @@
       color: var(--text-color);
       font-family: sans-serif;
     }
-    a { color: inherit; text-decoration: none; }
 
     main {
       width: 100%;
@@ -40,74 +43,27 @@
       padding: 28px;
     }
 
-    #top {
-      margin: 3rem 0 30px;
+    .main-title {
+      margin: 1rem 0 30px;
       padding-bottom: 10px;
       font-size: 1.8rem;
       text-align: center;
       letter-spacing: 0.05em;
     }
 
-    /* 目次 */
-    .toc-toggle, .toc {
-      position: fixed;
-      top: 0;
-      left: 50%;
-      width: 100%;
-      max-width: 1200px;
-      background: var(--accent-bg);
-      color: var(--accent-text);
-      border: 1px solid var(--border-color);
-    }
-    .toc-toggle {
-      padding: 10px 14px;
-      border-radius: 0 0 10px 10px;
-      font: inherit;
-      text-align: center;
-      cursor: pointer;
-      transform: translateX(-50%);
-      z-index: 12;
-    }
-    .toc {
-      margin: 0;
-      padding: 62px 18px 18px;
-      border-top: none;
-      border-radius: 0 0 10px 10px;
-      z-index: 11;
-      transform: translate(-50%, -100%);
-      transition: transform 0.25s ease;
-    }
-    .toc.open { transform: translate(-50%, 0); }
-    .toc p { margin: 0 0 6px; font-weight: bold; font-size: 0.9rem; }
-    .toc ul { margin: 0; padding-left: 20px; }
-    .toc li { margin-bottom: 4px; }
-
-    /* 作者セクション */
-    .author-section { margin-bottom: 40px; }
-    .author-title {
-      margin: 0 0 20px;
-      padding-left: 10px;
-      border-left: 5px solid var(--border-color);
-      font-size: 1.3rem;
-      line-height: 1.2;
-      scroll-margin-top: 60px;
-    }
-
-    /* カード一覧グリッド */
     .character-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
       gap: 16px;
     }
 
-    /* カード（画像と名前のみ） */
     .character-card {
       display: flex;
       flex-direction: column;
-      background: #fff;
+      background: var(--bg-card);
       border: var(--line);
+      border-radius: var(--radius-card);
       overflow: hidden;
-      border-radius: 18px;
       text-align: center;
     }
 
@@ -125,327 +81,310 @@
       object-fit: cover;
     }
 
+    .character-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      min-height: 2.8em;
+      padding: 8px 6px;
+    }
+
     .character-name {
       margin: 0;
-      padding: 8px 6px;
-      font-size: 0.6rem;
+      font-size: 0.65rem;
       font-weight: bold;
-      text-align: center;
       line-height: 1.3;
       overflow-wrap: anywhere;
-      min-height: 2.8em;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 40px;
     }
 
     @media (max-width: 768px) {
-      body { display: block; }
+      body {
+        display: block;
+      }
+
       main {
         width: 100%;
         max-width: none;
         min-height: 100svh;
-        padding: 64px 10px 24px;
-        border-width: 0;
-        border-radius: 0;
+        padding: 4px 10px;
       }
-      #top {
-        margin: 1.2rem 0 24px;
+
+      .main-title {
+        margin: 0.8rem 0 24px;
         font-size: clamp(1.25rem, 5vw, 1.7rem);
         line-height: 1.35;
       }
-      .author-section { margin-bottom: 32px; }
-      .author-title {
-        font-size: 1.15rem;
-        margin-bottom: 14px;
-        scroll-margin-top: 64px;
-      }
+
       .character-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 10px;
+        gap: 5px;
       }
-      .character-name {
-        padding: 6px 4px;
-        font-size: 0.55rem;
-      }
-      .toc-toggle, .toc { width: 100%; }
-      .toc-toggle { left: 0; transform: none; }
-      .toc { left: 0; transform: translateY(-100%); }
-      .toc.open { transform: translateY(0); }
-    }
 
-    @media (prefers-reduced-motion: reduce) {
-      .toc { transition: none; }
+      .character-info {
+        padding: 6px 4px;
+      }
+
+      .character-name {
+        font-size: 0.58rem;
+      }
     }
   </style>
 </head>
 <body>
 
-  <button class="toc-toggle" id="toc-toggle" type="button"
-          aria-expanded="false" aria-controls="toc-panel">目次 ☰</button>
-  <nav class="toc" id="toc-panel" aria-label="作者一覧">
-    <p>目次</p>
-    <ul>
-      <li><a href="#nemi_note">音魅帳</a></li>
-      <li><a href="#nakitakunaru">nakitakuなる</a></li>
-      <li><a href="#anon">■■■■■■</a></li>
-      <li><a href="#hic_shi">HIC_SHI</a></li>
-    </ul>
-  </nav>
-
   <main>
     <h1 class="main-title" id="top">OC icon</h1>
     <div id="character-wrapper"></div>
-    <p style="text-align: center; margin-top: 40px;">©️HIC_SHI</p>
+    <p class="copyright">©️HIC_SHI</p>
   </main>
 
   <script>
-  const authorDataList = [
-    {
-      authorId: "nemi_note",
-      authorName: "音魅帳",
-      characters: [
-        { name: "tell", icon: "https://i.gyazo.com/bdaa72372ce50cedffb8fe1f0ea9f253.png" },
-        { name: "柳生 雪弥", icon: "https://i.gyazo.com/4f1fd9d60cf0de07d9b20f3730d381bc.png" },
-        { name: "ラヴ", icon: "https://i.gyazo.com/53d26b514d60ad6f9d8ea555a2847bb8.png" },
-        { name: "明暦", icon: "https://i.gyazo.com/cfac26c79c87e82057b651cb84e688a5.png" },
-        { name: "鵜飼 鈴音", icon: "https://i.gyazo.com/76bb693f1fccad3a7264e351212982c9.png" },
-        { name: "妖", icon: "https://i.gyazo.com/07668f06d2b4aa61f507dd4e8c3f9a78.png" },
-        { name: " ", icon: "https://i.gyazo.com/e3ad03d42bde414e9dac86ac2375c8c8.png" },
-        { name: "乙坂 奏", icon: "https://i.gyazo.com/11b465c0fc8a48f92eff30ae8a8b2eb0.jpg" },
-        { name: "時雨 霧雨", icon: "https://i.gyazo.com/21200ad173b2ef71d3faf0fc8449e4e8.png" },
-        { name: "志亜", icon: "https://i.gyazo.com/fe734cec4a4dbb88d7101ae5bd4057d8.png" },
-        { name: " ", icon: "https://i.gyazo.com/940ec5f11c6824aa96c1f748740fb2b0.png" },
-        { name: " ", icon: "https://i.gyazo.com/c85b4278edcfcea7a1b9ed59e2876349.png" },
-        { name: "月音", icon: "https://i.gyazo.com/4bcc4c9c0917aaeee867356b6d1ee593.png" },
-        { name: "夏沙", icon: "https://i.gyazo.com/7cf2dabcb7459c27fe79ce12f2d5ba56.jpg" },
-        { name: "夏名", icon: "https://i.gyazo.com/c539c37e1201f7ca45e1e0611f84c84c.png" },
-        { name: "彼方", icon: "https://i.gyazo.com/54ee168818990d2c5cbc0be6163b2340.png" },
-        { name: "優", icon: "https://i.gyazo.com/8c65064239296ffcf885777474e644f1.png" },
-        { name: "葉月 コトメ", icon: "https://i.gyazo.com/cb4562e6b7a86c879babc8de510e3553.png" },
-        { name: "葉月 メウラ", icon: "https://i.gyazo.com/66bd8e37659317c2397d0baeb7dddc8e.png" },
-        { name: "葉月 叶", icon: "https://i.gyazo.com/787cff364e115aa543e7e3f05bfa4e52.png" },
-        { name: "新SE快晴", icon: "https://i.gyazo.com/07218b7981a2c51e3ae61adb0230df76.jpg" },
-        { name: "八尾 氷華", icon: "" },
-        { name: "御剣 光", icon: "" },
-        { name: "御剣 敬", icon: "" },
-        { name: "七海 花奈", icon: "https://i.gyazo.com/e75967b6099bd2f4a39c72bcf489289c.png" },
-        { name: "鈴木 玲子", icon: "https://i.gyazo.com/d2c7ed7f84715bb0d4cd5d25362fd05c.png" },
-        { name: "戸口 赤華", icon: "https://i.gyazo.com/45986e31e8d7f460b56e294d485aebb5.png" },
-        { name: "桜木 梅", icon: "https://i.gyazo.com/e5c9c3938b5643e51e741f5e20a871d2.png" },
-        { name: "緑川 音色", icon: "https://i.gyazo.com/605401af744da3071d1e5933a8b6e329.png" },
-        { name: "戸口 青葉", icon: "https://i.gyazo.com/101bdd632d16d1ebb257cb5b99e2203d.png" },
-        { name: "アリシア", icon: "https://i.gyazo.com/03cc98457cf8f74d15989568c1f8a633.png" },
-        { name: "ルリ", icon: "https://i.gyazo.com/d53ce387c945cccc9b3b3a9eb2ccb19c.png" },
-        { name: "セイ", icon: "https://i.gyazo.com/8627d435058c4c1758f39bdeafacb7f4.png" },
-        { name: "セルノア", icon: "https://i.gyazo.com/3d59f3e32153d9230db5df794b55be87.png" },
-        { name: "リセ", icon: "https://i.gyazo.com/9839ce3f96dfc0ae39df0275d7394d4f.png" },
-        { name: "小春", icon: "https://i.gyazo.com/da0de996c957e7802e7013511bba4054.png" },
-        { name: "花夏", icon: "" },
-        { name: "千秋", icon: "https://i.gyazo.com/9ee5ccc9f7ee2b61d91e69f5e92e53e4.png" },
-        { name: "千冬", icon: "https://i.gyazo.com/9202a388706a5b8e8f4a646b82c909c2.png" },
-        { name: "ナノ", icon: "https://i.gyazo.com/97064ce0feb27ab179c91a2d80544ecc.png" },
-        { name: "ユラ", icon: "https://i.gyazo.com/890bb6a47c5436d682b32f744ed99405.png" },
-        { name: "シグ", icon: "https://i.gyazo.com/26ac86159465f5c59a56bf213a867890.png" },
-        { name: "キト", icon: "https://i.gyazo.com/6aed3e877225904f064a03e536d81345.png" },
-        { name: "カノ", icon: "https://i.gyazo.com/b5728447b21cbf864955a8ab85e54a39.png" },
-        { name: "ツキ", icon: "https://i.gyazo.com/0c8bb8bd86699d40ca20a90810522a94.png" },
-        { name: "ミリ", icon: "https://i.gyazo.com/ba0a9356f821e1c208dd96165a58228f.png" },
-        { name: "アイ", icon: "https://i.gyazo.com/da0ac2ecfcf12bfa6cd4899d863634d2.png" },
-        { name: "スズ", icon: "https://i.gyazo.com/5dbfb887783a6f0936d8689a9dcbf272.png" },
-        { name: "コト", icon: "https://i.gyazo.com/b03fb8a80880573a29a87b66b2467306.png" },
-        { name: "クロ", icon: "https://i.gyazo.com/1ce8f9e71b6d0f111265bf7ca7a92a1f.png" },
-        { name: "シロ", icon: "https://i.gyazo.com/5858f7b53130a7306fb3af0afbbf1480.png" },
-        { name: "緋色", icon: "https://i.gyazo.com/c7328d6abc63740376cfd5caa196c7b2.png" },
-        { name: "モチ", icon: "https://i.gyazo.com/c52b1cc4c3455f7eba2b5c8f8303070f.png" },
-        { name: "海月", icon: "https://i.gyazo.com/6d8553c72c1bcfe73169d3a223c227c7.png" },
-        { name: "宵華 枷喜", icon: "https://i.gyazo.com/3a91ab49716cca97dd8fbf9b8bc8dca3.png" },
-        { name: "五十嵐 駿", icon: "https://i.gyazo.com/7f84ee2f1b91b7291df8043a799f166c.png" },
-        { name: "姉(仮)", icon: "https://i.gyazo.com/6c133b21ca3c1ce4b983a00f6dc438ad.png" },
-        { name: "妹(仮)", icon: "https://i.gyazo.com/99f0e965fbe90e64613301bd5bd2e746.png" },
-        { name: "ねみ", icon: "https://i.gyazo.com/45b12a39354c8a2c4897ba6b5215358b.png" },
-        { name: "のんせーたあと", icon: "https://i.gyazo.com/988a9e18bb7e3ca7fc5e6714ae64d669.png" },
-        { name: "バグ", icon: "https://i.gyazo.com/38789d50a40cdf1cc464287b63534e81.png" },
-        { name: "少年", icon: "" },
-        { name: "Noah Aldrich", icon: "https://i.gyazo.com/dfb4ab7552b497c43fbaa39e7f5dc98b.jpg" },
-        { name: "Sextilis Custokey", icon: "https://i.gyazo.com/e8acf2c2a17019aeb4243d166099f4f4.png" },
-        { name: "廻詩達 糾", icon: "https://i.gyazo.com/b5420c358af4e491b1e2a871af77744e.png" },
-        { name: "枸累 藍", icon: "https://i.gyazo.com/03f985baa57e46dca983040b795a5ae5.png" },
-        { name: "阿多田 夕立", icon: "https://i.gyazo.com/36d2193b37cf5a6190636d376e939a4c.jpg" },
-        { name: "芒星 クロネ", icon: "https://i.gyazo.com/04916f6aa7d408cd3f8892d120fd1b9b.jpg" },
-        { name: "汐見 美津", icon: "https://i.gyazo.com/cc6337c6320e2acb05f66edeb02a09be.png" },
-        { name: "汐見 零奈", icon: "https://i.gyazo.com/1a6080d78bd6d1c057926c82b24e3be0.png" },
-        { name: "晴", icon: "https://i.gyazo.com/d3e4ce8f2793f696dffda203113815ff.png" },
-        { name: "花韮 想沙", icon: "https://i.gyazo.com/b57ba414e71c8fd48adf9b1213df8b81.png" },
-        { name: "茅柳 仁", icon: "" },
-        { name: "汐見 悟", icon: "https://i.gyazo.com/d33821ff2582c1fd39aab4d9a26a3609.png" },
-        { name: "宇都 キソ", icon: "https://i.gyazo.com/d059f0e08d495ac32109c3be9d2de4c8.jpg" },
-        { name: "∷ 宵華 加瀬木 ∷", icon: "https://i.gyazo.com/b70c97e5357dd229d7f0859b7e4caddb.jpg" },
-        { name: "早乙女 語", icon: "https://i.gyazo.com/2d5a3423c4da1a50ecadada70e9cd244.png" },
-        { name: "青蓮華 附子", icon: "https://i.gyazo.com/d1d3cc01efaa8d90166c9d7f4fe7e010.png" },
-        { name: "奈良 心", icon: "https://i.gyazo.com/615985c9dd76a49c8c5a3f24459cebb1.png" },
-        { name: "黒井 飴", icon: "https://i.gyazo.com/a3027704f33fc774466dba9319e9c9ba.jpg" },
-        { name: "john", icon: "https://i.gyazo.com/a5e853e840c7c0694eb0db42d6f7dc7f.png" },
-        { name: "玖波 小豆", icon: "https://i.gyazo.com/9f7209c60bc084103e68439bd66a1e33.png" },
-        { name: "アオ", icon: "https://i.gyazo.com/d6ba5d09563019c1a496cda857aba68f.png" },
-        { name: "西麻植 蛙", icon: "https://i.gyazo.com/cdd6930d5c82f2203e428900c55bd0f6.jpg" },
-        { name: "月村 彼方", icon: "https://i.gyazo.com/d7fc4b676f5624f0c02dac860501360c.png" },
-        { name: "幸村 優", icon: "https://i.gyazo.com/1f4990b646a22a863a7dc1008208d0d4.png" },
-        { name: "月村 優", icon: "https://i.gyazo.com/5cdf8e5e5d4c15b00f3e28f367e1e7dd.png" },
-        { name: "山上 蘭希", icon: "https://i.gyazo.com/d2d1719603e50af72cec0876d2842f27.png" },
-        { name: "メロウ", icon: "https://i.gyazo.com/32a37a3e7e4cb077fb6ff6fed461a10b.jpg" },
-        { name: "古灯 朝", icon: "https://i.gyazo.com/8358540484bd8d67f9300d50ab7dfee9.png" },
-        { name: "スミレ", icon: "https://i.gyazo.com/ba0b26306cae7d9801fccce77f9969ce.jpg" },
-        { name: "水溺", icon: "https://i.gyazo.com/e1fddf1180607a95c36e754806012259.png" },
-        { name: "箕眞 句々類", icon: "https://i.gyazo.com/fe1eda0b123c9d8e25ae95dea3fab8d8.jpg" },
-        { name: "三輪田 花奈", icon: "https://i.gyazo.com/ae1093857648e58c1a79decfc85c1f14.png" }
-      ]
-    },
-    {
-      authorId: "nakitakunaru",
-      authorName: "nakitakuなる",
-      characters: [
-        { name: "成瀬 奈留", icon: "https://i.gyazo.com/014a8ac9dacf7a35eaab50d4c7f7a30e.png" },
-        { name: "(sina)", icon: "https://i.gyazo.com/ac1abbb5a69c4b0095db269f916a83ea.png" },
-        { name: "ルカ", icon: "https://i.gyazo.com/3f92fb30a8263e907b086d15e86b8779.png" },
-        { name: "チェン", icon: "https://i.gyazo.com/c51b43af54e810d797224eb5707cf22b.png" },
-        { name: "クロネ", icon: "https://i.gyazo.com/d08d5552755b19231ad95599eaffad8f.png" },
-        { name: "シラギ", icon: "https://i.gyazo.com/819bf21c5b5c80517668dede3ea25717.png" },
-        { name: "クルリ", icon: "https://i.gyazo.com/adbae9423df456e030fbe51cc0c9c235.png" },
-        { name: "メドロノイド", icon: "https://i.gyazo.com/c62bbcdd3ef0a4ae039dea4f004af4eb.png" },
-        { name: "ダグ クローニカル", icon: "https://i.gyazo.com/e66c3969ab36dac4c3924f843b9c0662.png" },
-        { name: "ツュア ローファント", icon: "https://i.gyazo.com/b6e0cc4660e6ed3329be2ead6fd66883.png" },
-        { name: "アンナ ドロウィクト", icon: "https://i.gyazo.com/4c83e1b0c6ac96294b150daa326cbcf5.png" },
-        { name: "ドト アランダグル", icon: "https://i.gyazo.com/3ab2f160fcb62c75cfa917fabaab73e5.png" },
-        { name: "ツヅ ナラント", icon: "" },
-        { name: "テナ クルス", icon: "https://i.gyazo.com/05524623ee8bc658e62db69d62dc09ac.png" },
-        { name: "re", icon: "" },
-        { name: "ed", icon: "https://i.gyazo.com/f1d5e89a11ad448897a416acc4cbc561.png" },
-        { name: "リト イルダンド", icon: "https://gyazo.com/7d8ec4e1a29f92ca467364bdceaba948.png" },
-        { name: "33", icon: "https://i.gyazo.com/fe8f2ce71c376c1ad16745872f1d1a84.png" },
-        { name: "ロヅ ナラント", icon: "https://i.gyazo.com/ee037af3873e71c25f0a6edc8f18e97c.png" },
-        { name: "リク イルダンド", icon: "https://i.gyazo.com/8d57ced4d9efedbabe5f1f79ee8c80a1.png" },
-        { name: "イトワ ハチェルズ・ロイ", icon: "https://i.gyazo.com/9cf987ca62b301233ef1bce23f5453c9.png" },
-        { name: "ジルコニア", icon: "https://gyazo.com/abe4068e1aad5c61834800d723396e01.png" },
-        { name: "2", icon: "https://i.gyazo.com/717dafd317cc5624ab483166e9510f40.png" },
-        { name: "3", icon: "https://i.gyazo.com/879477b8b5d56dad85e8e2ac4d641176.png" },
-        { name: "16", icon: "https://i.gyazo.com/2fe944f21cfe0ebaa5c73d049f7741e3.png" },
-        { name: "17", icon: "https://i.gyazo.com/d6256ce586d37a3d418d4cdf76e334f6.png" },
-        { name: "なる", icon: "https://i.gyazo.com/31612978d81f342d84c383ade5e82d2c.png" },
-        { name: "トバセ", icon: "https://i.gyazo.com/e474f1fdcff23030ad5b49f060b420df.png" }
-      ]
-    },
-    {
-      authorId: "anon",
-      authorName: "■■■■■■",
-      characters: [
-        { name: "Argie Christophe", icon: "https://i.gyazo.com/b9108b946a351dc4a30cd30add25d600.png" },
-        { name: "Fossis Crane", icon: "https://i.gyazo.com/e825d8ae20c4803549d4e5b82df36f7a.png" },
-        { name: "mellow", icon: "https://i.gyazo.com/dd2918dec733f6c91c0bc7c72342ff46.png" },
-        { name: "Arsofia Crane", icon: "https://gyazo.com/87fa7701e51374c3d72b6dd9cba11b90.png" },
-        { name: "costia Crane", icon: "https://gyazo.com/d1937e6b6403a5c3195a64a4986940e8.png" },
-        { name: "cantauro", icon: "https://gyazo.com/b0640245b80d543864a99aa4570af68f.png" },
-        { name: "calm Fitcher", icon: "https://gyazo.com/58920cd083fe09677bd2cfa1dbbb434f.png" },
-        { name: "Ryuun kaskate", icon: "https://gyazo.com/40f6a1afd56bf28d542ca98e87a7e6eb.png" },
-        { name: "Lynn Harbara", icon: "https://gyazo.com/a0df53d0d5c68d63434d743aec1ce2b9.png" },
-        { name: "Catal Linketem", icon: "https://i.gyazo.com/0b24382d9bd6ceb0f70cc3f2a9591a60.png" },
-        { name: "Mixire Rondom・Laurent", icon: "https://i.gyazo.com/ad702d2a182d84b5f182592e8d2a017b.png" },
-        { name: "noah", icon: "https://gyazo.com/61c9fd13fcb9afae128af7ba7122d757.png" },
-        { name: "I", icon: "https://i.gyazo.com/b2ba063136aafe321c745ee76b9ae8ee.png" },
-        { name: "remedium", icon: "https://i.gyazo.com/55f989649694501be6221e0f907c677d.png" },
-        { name: "第一王女", icon: "https://i.gyazo.com/8d815bdad2c37fecba702547017bdfdb.jpg" },
-        { name: " ", icon: "https://i.gyazo.com/563a611ee710d085f51aa56d6245b68a.png" }
-      ]
-    },
-    {
-      authorId: "hic_shi",
-      authorName: "HIC_SHI",
-      characters: [
-        { name: "HIC_SHI", icon: "https://i.gyazo.com/d3571b6f023a10af7ef251bed20b6789.jpg" },
-        { name: "宇宙ちゃん(仮)", icon: "https://i.gyazo.com/bf7ca4e908cba0521f8ea81ceb20ba00.jpg" },
-        { name: "ねこ(仮)", icon: "https://i.gyazo.com/e6dc2a0fc120a9f32c57179517d968f4.png" },
-        { name: "佐古 柚希", icon: "https://i.gyazo.com/d58a3e1f80575a68fdd5bf3487aaf61f.png" },
-        { name: "マスター", icon: "https://i.gyazo.com/48cb864ed2603c009220e7c2d6e27d79.png" },
-        { name: "作家", icon: "https://i.gyazo.com/a6b18f3ee231d3dfb01ac3470a62469c.png" },
-        { name: "立花 美湖", icon: "https://i.gyazo.com/cab7c62d771773b97b60d28709112644.png" },
-        { name: "ネモフィラ", icon: "https://i.gyazo.com/3d59eca624a5da7bcb794fc38294d492.jpg" },
-        { name: "星", icon: "https://i.gyazo.com/534f13cce11211f6ac45068914255d5e.jpg" },
-        { name: "バレンタイン", icon: "https://i.gyazo.com/1566261bcd27ccd580f08b991622f84f.jpg" },
-        { name: "キーラ", icon: "https://i.gyazo.com/fcbc2ca8718e7588cc17ebded48d0805.png" },
-        { name: "lovely", icon: "https://i.gyazo.com/79e069d1dcc6684bf9a557287a061131.png" },
-        { name: "spring", icon: "https://i.gyazo.com/94033fe26be5840212428e39013cb89c.jpg" },
-        { name: "chess", icon: "https://i.gyazo.com/f71e74673484086fa33d56d9cf4f05af.jpg" },
-        { name: "海", icon: "https://i.gyazo.com/a7df6b304ca657b79a89623c81931e84.jpg" },
-        { name: "えび", icon: "https://i.gyazo.com/15c216a87e8daed757a1bc5bfd9fa834.jpg" },
-        { name: "ウビ", icon: "https://i.gyazo.com/cc26dc4731c6f4db5b32fe8e0ec330c2.png" },
-        { name: "カサカ", icon: "https://i.gyazo.com/a9db37a76545c2377d0a48f46d8a659e.png" },
-        { name: "瀬戸", icon: "https://i.gyazo.com/23533047a565f99dce26152c6eca748e.png" },
-        { name: "ムスベ", icon: "https://i.gyazo.com/8ad36e4aba16313442046354db9a24eb.png" },
-        { name: "unknown_1", icon: "https://i.gyazo.com/398c4c535733488580179e3d1ef4ea14.jpg" },
-        { name: "プラチナ", icon: "https://gyazo.com/0f1968fff87d78bf4449670697b5b921.png" }
-      ]
-    }
+  const characterList = [
+    { name: "柳生 雪弥", gender: "男", icon: "4f1fd9d60cf0de07d9b20f3730d381bc.png" },
+    { name: "ラヴ", gender: "女", icon: "53d26b514d60ad6f9d8ea555a2847bb8.png" },
+    { name: "明暦", gender: "男", icon: "cfac26c79c87e82057b651cb84e688a5.png" },
+    { name: "鵜飼 鈴音", gender: "女", icon: "76bb693f1fccad3a7264e351212982c9.png" },
+    { name: "妖", gender: "不明", icon: "07668f06d2b4aa61f507dd4e8c3f9a78.png" },
+    { gender: "不明", memo: "人魚の肉を一人で食べた", icon: "e3ad03d42bde414e9dac86ac2375c8c8.png" },
+    { name: "tell", gender: "女", icon: "bdaa72372ce50cedffb8fe1f0ea9f253.png" },
+    { name: "ゆい", gender: "女", icon: "9ea1c46809f4d5281ce3ebc25a30b042.png" },
+    { name: "坂月 蒼", gender: "女", memo: "@aoi_sakaduki", icon: "7cf2dabcb7459c27fe79ce12f2d5ba56.jpg" },
+    { name: "成瀬 奈留", gender: "女", icon: "014a8ac9dacf7a35eaab50d4c7f7a30e.png" },
+    { name: "乙坂 奏", gender: "女", icon: "11b465c0fc8a48f92eff30ae8a8b2eb0.jpg" },
+    { name: "時雨 霧雨", gender: "女", icon: "21200ad173b2ef71d3faf0fc8449e4e8.png" },
+    { name: "志亜", gender: "女", icon: "fe734cec4a4dbb88d7101ae5bd4057d8.png" },
+    { gender: "女", icon: "940ec5f11c6824aa96c1f748740fb2b0.png" },
+    { gender: "女", icon: "c85b4278edcfcea7a1b9ed59e2876349.png" },
+    { name: "月音", gender: "女", icon: "4bcc4c9c0917aaeee867356b6d1ee593.png" },
+    { name: "夏沙", gender: "女", memo: "@aoi_sakaduki", icon: "7cf2dabcb7459c27fe79ce12f2d5ba56.jpg" },
+    { name: "夏名", gender: "女", memo: "最近見かけなくなった。", icon: "c539c37e1201f7ca45e1e0611f84c84c.png" },
+    { name: "彼方", gender: "不明", icon: "54ee168818990d2c5cbc0be6163b2340.png" },
+    { name: "優", gender: "不明", icon: "8c65064239296ffcf885777474e644f1.png" },
+    { name: "葉月 コトメ", gender: "女", icon: "cb4562e6b7a86c879babc8de510e3553.png" },
+    { name: "葉月 メウラ", gender: "女", icon: "66bd8e37659317c2397d0baeb7dddc8e.png" },
+    { name: "葉月 叶", gender: "女", icon: "787cff364e115aa543e7e3f05bfa4e52.png" },
+    { name: "新SE快晴", gender: "男", icon: "07218b7981a2c51e3ae61adb0230df76.jpg" },
+    { name: "八尾 氷華", gender: "女", icon: "f1fcbf7e02bc1c5395f92da6693dad87.png" },
+    { name: "御剣 光", gender: "男", icon: "fa1d8700e61d22a40dc8059c34a21059.png" },
+    { name: "御剣 敬", gender: "男" },
+    { name: "七海 花奈", gender: "女", icon: "e75967b6099bd2f4a39c72bcf489289c.png" },
+    { name: "鈴木 玲子", gender: "女", icon: "d2c7ed7f84715bb0d4cd5d25362fd05c.png" },
+    { name: "バグ", gender: "女", icon: "38789d50a40cdf1cc464287b63534e81.png" },
+    { name: "少年", gender: "男" },
+    { name: "戸口 赤華", gender: "女", icon: "45986e31e8d7f460b56e294d485aebb5.png" },
+    { name: "桜木 梅", gender: "女", icon: "e5c9c3938b5643e51e741f5e20a871d2.png" },
+    { name: "緑川 音色", gender: "男", icon: "605401af744da3071d1e5933a8b6e329.png" },
+    { name: "戸口 青葉", gender: "女", icon: "101bdd632d16d1ebb257cb5b99e2203d.png" },
+    { name: "アリシア", gender: "女", icon: "03cc98457cf8f74d15989568c1f8a633.png" },
+    { name: "ルリ", gender: "男", icon: "d53ce387c945cccc9b3b3a9eb2ccb19c.png" },
+    { name: "セイ", gender: "女", icon: "8627d435058c4c1758f39bdeafacb7f4.png" },
+    { name: "セルノア", gender: "男", icon: "3d59f3e32153d9230db5df794b55be87.png" },
+    { name: "リセ", gender: "女", icon: "9839ce3f96dfc0ae39df0275d7394d4f.png" },
+    { name: "小春", gender: "女", icon: "da0de996c957e7802e7013511bba4054.png" },
+    { name: "夏帆", gender: "女", memo: "なつほ", icon: "aff829a718b1bc0bcd88573ed69b9197.png" },
+    { name: "千秋", gender: "男", icon: "9ee5ccc9f7ee2b61d91e69f5e92e53e4.png" },
+    { name: "千冬", gender: "男", icon: "2bbd6a27d396e8cdb54e09c4b0028adb.png" },
+    { name: "ナノ", gender: "女", icon: "97064ce0feb27ab179c91a2d80544ecc.png" },
+    { name: "ユラ", gender: "女", icon: "890bb6a47c5436d682b32f744ed99405.png" },
+    { name: "シグ", gender: "女", icon: "26ac86159465f5c59a56bf213a867890.png" },
+    { name: "キト", gender: "女", icon: "6aed3e877225904f064a03e536d81345.png" },
+    { name: "カノ", gender: "女", icon: "b5728447b21cbf864955a8ab85e54a39.png" },
+    { name: "ツキ", gender: "男", icon: "0c8bb8bd86699d40ca20a90810522a94.png" },
+    { name: "ミリ", gender: "女", icon: "ba0a9356f821e1c208dd96165a58228f.png" },
+    { name: "アイ", gender: "女", icon: "da0ac2ecfcf12bfa6cd4899d863634d2.png" },
+    { name: "スズ", gender: "女", icon: "5dbfb887783a6f0936d8689a9dcbf272.png" },
+    { name: "コト", gender: "女", icon: "b03fb8a80880573a29a87b66b2467306.png" },
+    { name: "クロ", gender: "女", icon: "1ce8f9e71b6d0f111265bf7ca7a92a1f.png" },
+    { name: "シロ", gender: "男", icon: "5858f7b53130a7306fb3af0afbbf1480.png" },
+    { name: "緋色", gender: "女", icon: "c7328d6abc63740376cfd5caa196c7b2.png" },
+    { name: "モチ", gender: "男", icon: "c52b1cc4c3455f7eba2b5c8f8303070f.png" },
+    { name: "海月", gender: "女", memo: "うみつき！くらげじゃない。", icon: "6d8553c72c1bcfe73169d3a223c227c7.png" },
+    { name: "宵華 枷喜", gender: "男", icon: "3a91ab49716cca97dd8fbf9b8bc8dca3.png" },
+    { name: "五十嵐 駿", gender: "男", icon: "7f84ee2f1b91b7291df8043a799f166c.png" },
+    { name: "姉(仮)", gender: "女", icon: "6c133b21ca3c1ce4b983a00f6dc438ad.png" },
+    { name: "妹(仮)", gender: "女", icon: "99f0e965fbe90e64613301bd5bd2e746.png" },
+    { name: "ねみ", gender: "男", icon: "45b12a39354c8a2c4897ba6b5215358b.png" },
+    { name: "のんせーたあと", gender: "女", icon: "988a9e18bb7e3ca7fc5e6714ae64d669.png" },
+    { name: "廻詩達 糾", gender: "女", icon: "b5420c358af4e491b1e2a871af77744e.png" },
+    { name: "枸累 藍", gender: "女", icon: "03f985baa57e46dca983040b795a5ae5.png" },
+    { name: "阿多田 夕立", gender: "女", icon: "36d2193b37cf5a6190636d376e939a4c.jpg" },
+    { name: "芒星 クロネ", gender: "女", icon: "04916f6aa7d408cd3f8892d120fd1b9b.jpg" },
+    { name: "花韮 想沙", gender: "男", icon: "b57ba414e71c8fd48adf9b1213df8b81.png" },
+    { name: "汐見 美津", gender: "女", icon: "cc6337c6320e2acb05f66edeb02a09be.png" },
+    { name: "宇都 キソ", gender: "女", memo: "綺染", icon: "d059f0e08d495ac32109c3be9d2de4c8.jpg" },
+    { name: "∷ 宵華 加瀬木 ∷", gender: "女", icon: "b70c97e5357dd229d7f0859b7e4caddb.jpg" },
+    { name: "早乙女 語", gender: "男", icon: "2d5a3423c4da1a50ecadada70e9cd244.png" },
+    { name: "青蓮華 附子", gender: "女", icon: "d1d3cc01efaa8d90166c9d7f4fe7e010.png" },
+    { name: "奈良 心", gender: "女", icon: "615985c9dd76a49c8c5a3f24459cebb1.png" },
+    { name: "黒井 飴", gender: "女", icon: "a3027704f33fc774466dba9319e9c9ba.jpg" },
+    { name: "john", gender: "男", icon: "a5e853e840c7c0694eb0db42d6f7dc7f.png" },
+    { name: "玖波 小豆", gender: "女", icon: "9f7209c60bc084103e68439bd66a1e33.png" },
+    { name: "アオ", gender: "男", icon: "d6ba5d09563019c1a496cda857aba68f.png" },
+    { name: "西麻植 蛙", gender: "女", icon: "cdd6930d5c82f2203e428900c55bd0f6.jpg" },
+    { name: "月村 彼方", gender: "男", icon: "d7fc4b676f5624f0c02dac860501360c.png" },
+    { name: "幸村 優", gender: "女", icon: "1f4990b646a22a863a7dc1008208d0d4.png" },
+    { name: "月村 優", gender: "女", icon: "5cdf8e5e5d4c15b00f3e28f367e1e7dd.png" },
+    { name: "山上 蘭希", gender: "男", icon: "d2d1719603e50af72cec0876d2842f27.png" },
+    { name: "メロウ", gender: "女", icon: "32a37a3e7e4cb077fb6ff6fed461a10b.jpg" },
+    { name: "Noah Aldrich", gender: "男", icon: "dfb4ab7552b497c43fbaa39e7f5dc98b.jpg" },
+    { name: "Sextilis Custokey", gender: "女", icon: "e8acf2c2a17019aeb4243d166099f4f4.png" },
+    { name: "古灯 朝", gender: "女", icon: "8358540484bd8d67f9300d50ab7dfee9.png" },
+    { name: "スミレ", gender: "女", icon: "ba0b26306cae7d9801fccce77f9969ce.jpg" },
+    { name: "水溺", gender: "女", memo: "スイミン", icon: "e1fddf1180607a95c36e754806012259.png" },
+    { name: "つばさ", gender: "男", icon: "46013b046e51040c83ff92835ec2c3d1.png" },
+    { name: "箕眞 句々類", gender: "女", icon: "fe1eda0b123c9d8e25ae95dea3fab8d8.jpg" },
+    { name: "三輪田 花奈", gender: "男", icon: "ae1093857648e58c1a79decfc85c1f14.png" },
+    { name: "ｸﾛﾏｯﾁｭﾙ･ﾊｰﾁｭﾂﾙ･ﾛｲﾈｰﾀｲﾗﾙ", gender: "女", memo: "クロマッチュル・ハーチュルツ・ロイネータイラル", icon: "d08d5552755b19231ad95599eaffad8f.png" },
+    { name: "シラギ", gender: "女", icon: "819bf21c5b5c80517668dede3ea25717.png" },
+    { name: "クルリ", gender: "女", icon: "adbae9423df456e030fbe51cc0c9c235.png" },
+    { name: "(sina)", gender: "女", icon: "ac1abbb5a69c4b0095db269f916a83ea.png" },
+    { name: "ルカ", gender: "男", icon: "3f92fb30a8263e907b086d15e86b8779.png" },
+    { name: "チェン", gender: "女", icon: "c51b43af54e810d797224eb5707cf22b.png" },
+    { gender: "女", icon: "db3b8b57d0813af9f911fdbe92291803.png" },
+    { gender: "女", icon: "ae05690d516881858f89751e33dad9af.png" },
+    { gender: "女", icon: "d31112a8e4a1bee5f7accfd3b4a84695.png" },
+    { gender: "女", icon: "5c6f625cd215dad0615f9e7d8e2f25d0.png" },
+    { name: "汐見 美津", gender: "女", icon: "86de49f469b51bea479bf2466aad541e.png" },
+    { name: "汐見 零奈", gender: "女", icon: "1a6080d78bd6d1c057926c82b24e3be0.png" },
+    { name: "晴", gender: "女", icon: "d3e4ce8f2793f696dffda203113815ff.png" },
+    { name: "茅柳 仁", gender: "男", icon: "640764c633cf74353158e14576df3f0e.png" },
+    { name: "汐見 悟", gender: "男", icon: "d33821ff2582c1fd39aab4d9a26a3609.png" },
+    { name: "汐見 弍奈", gender: "女", icon: "94ad431829c5d769662cc98b17679bf3.png" },
+    { name: "秋", gender: "男", icon: "f51cbe2e308e5f131d42cbdfd0ee0925.png" },
+    { name: "メドロノイド", gender: "女", icon: "c62bbcdd3ef0a4ae039dea4f004af4eb.png" },
+    { name: "ダグ クローニカル", gender: "男", icon: "e66c3969ab36dac4c3924f843b9c0662.png" },
+    { name: "ツュア ローファント", gender: "女", icon: "b6e0cc4660e6ed3329be2ead6fd66883.png" },
+    { name: "アンナ ドロウィクト", gender: "女", icon: "4c83e1b0c6ac96294b150daa326cbcf5.png" },
+    { name: "ドト アランダグル", gender: "男", icon: "3ab2f160fcb62c75cfa917fabaab73e5.png" },
+    { name: "ツヅ ナラント", gender: "男", icon: "38777d5f266cc85b8ff186cb7786d8c4.png" },
+    { name: "テナ クルス", gender: "男", icon: "05524623ee8bc658e62db69d62dc09ac.png" },
+    { name: "re", gender: "女", icon: "bb7ad48993af1320ab3bf522171b21a8.png" },
+    { name: "ed", gender: "男", icon: "f1d5e89a11ad448897a416acc4cbc561.png" },
+    { name: "リト イルダンド", gender: "男", icon: "7d8ec4e1a29f92ca467364bdceaba948.png" },
+    { name: "33", gender: "女", icon: "fe8f2ce71c376c1ad16745872f1d1a84.png" },
+    { name: "ロヅ ナラント", gender: "男", icon: "ee037af3873e71c25f0a6edc8f18e97c.png" },
+    { name: "リク イルダンド", gender: "男", icon: "8d57ced4d9efedbabe5f1f79ee8c80a1.png" },
+    { name: "イトワ ハチェルズ・ロイ", gender: "男", icon: "9cf987ca62b301233ef1bce23f5453c9.png" },
+    { name: "ジルコニア", gender: "女", icon: "abe4068e1aad5c61834800d723396e01.png" },
+    { name: "2", gender: "女", icon: "717dafd317cc5624ab483166e9510f40.png" },
+    { name: "3", gender: "女", icon: "879477b8b5d56dad85e8e2ac4d641176.png" },
+    { name: "16", gender: "女", icon: "2fe944f21cfe0ebaa5c73d049f7741e3.png" },
+    { name: "17", gender: "女", icon: "d6256ce586d37a3d418d4cdf76e334f6.png" },
+    { name: "なる", gender: "女", icon: "31612978d81f342d84c383ade5e82d2c.png" },
+    { name: "トバセ", gender: "男", icon: "e474f1fdcff23030ad5b49f060b420df.png" },
+    { name: "Argie Christophe", gender: "男", age: 18, memo: "アージー", icon: "b9108b946a351dc4a30cd30add25d600.png" },
+    { name: "Fossis Crane", gender: "男", age: 29, memo: "フォス", icon: "e825d8ae20c4803549d4e5b82df36f7a.png" },
+    { name: "mellow", gender: "女", memo: "メロウ", icon: "dd2918dec733f6c91c0bc7c72342ff46.png" },
+    { name: "Arsofia Crane", gender: "女", memo: "大魔導士クレイン", icon: "87fa7701e51374c3d72b6dd9cba11b90.png" },
+    { name: "Costia Crane", gender: "女", memo: "コスティア", icon: "d1937e6b6403a5c3195a64a4986940e8.png" },
+    { name: "Cantauro", gender: "男", memo: "カンタウロ", icon: "b0640245b80d543864a99aa4570af68f.png" },
+    { name: "Calm Fitcher", gender: "男", memo: "カルム", icon: "58920cd083fe09677bd2cfa1dbbb434f.png" },
+    { name: "Ryuun kaskate", gender: "女", memo: "リュウン", icon: "40f6a1afd56bf28d542ca98e87a7e6eb.png" },
+    { name: "Lynn Harbara", gender: "女", memo: "リン", icon: "a0df53d0d5c68d63434d743aec1ce2b9.png" },
+    { name: "Catal Linketem", gender: "男", memo: "カタル", icon: "0b24382d9bd6ceb0f70cc3f2a9591a60.png" },
+    { name: "Mixire Rondom・Laurent", gender: "女", memo: "ミキシーレ ロンドム・ローラン", icon: "ad702d2a182d84b5f182592e8d2a017b.png" },
+    { name: "noah", gender: "男", memo: "ノア", icon: "61c9fd13fcb9afae128af7ba7122d757.png" },
+    { name: "I", gender: "女", memo: "アイ", icon: "b2ba063136aafe321c745ee76b9ae8ee.png" },
+    { gender: "女", icon: "835e81a82a38a84535489763584d73d0.png" },
+    { name: "remedium", gender: "女", memo: "レメディウム", icon: "55f989649694501be6221e0f907c677d.png" },
+    { name: "第一王女", gender: "女", icon: "8d815bdad2c37fecba702547017bdfdb.jpg" },
+    { name: "第二王女", gender: "女", icon: "559e1af554f6e7b5faf667d9a42f64e6.png" },
+    { name: "伯爵家の長男", gender: "男", icon: "01b551dfad0e2bb63a7d4e0f7a69c0de.png" },
+    { name: "伯爵家の長女", gender: "女", icon: "a73ab2912c5fb2700394d53210d4e613.png" },
+    { name: "令嬢", gender: "女", icon: "ec9c718d770b20788910cb513af7a3e9.png" },
+    { gender: "男", icon: "19cad8a5705e1abd140c643f0465382b.png" },
+    { gender: "女", icon: "74cd878ea522a8e707ef0d2d1f1a5210.png" },
+    { name: "HIC_SHI", gender: "女", memo: "@HIC_SHI_NORI", icon: "d3571b6f023a10af7ef251bed20b6789.jpg" },
+    { name: "宇宙ちゃん(仮)", gender: "女", memo: "その他宇宙ちゃんhttps://x.com/nemi_note/status/2050582779168178472/photo/1", icon: "bf7ca4e908cba0521f8ea81ceb20ba00.jpg" },
+    { name: "佐古 柚希", gender: "女", icon: "f59c546f4da99ef0888516a993372eb3.png" },
+    { name: "マスター", gender: "男", icon: "48cb864ed2603c009220e7c2d6e27d79.png" },
+    { name: "作家", gender: "男", icon: "a6b18f3ee231d3dfb01ac3470a62469c.png" },
+    { name: "立花 美湖", gender: "女", icon: "cab7c62d771773b97b60d28709112644.png" },
+    { name: "ネモフィラ", gender: "女", icon: "3d59eca624a5da7bcb794fc38294d492.jpg" },
+    { name: "星", gender: "女", icon: "534f13cce11211f6ac45068914255d5e.jpg" },
+    { name: "バレンタイン", gender: "女", icon: "1566261bcd27ccd580f08b991622f84f.jpg" },
+    { name: "キーラ", gender: "女", memo: "Lineスタンプ @nemi-note", icon: "fcbc2ca8718e7588cc17ebded48d0805.png" },
+    { name: "lovely", gender: "女", icon: "79e069d1dcc6684bf9a557287a061131.png" },
+    { name: "spring", gender: "女", icon: "94033fe26be5840212428e39013cb89c.jpg" },
+    { name: "chess", gender: "女", icon: "f71e74673484086fa33d56d9cf4f05af.jpg" },
+    { name: "海", gender: "女", icon: "35de9c566c1b3eb5a4d4e220e8b112d5.png" },
+    { name: "ぽんでりんぐ", gender: "女", age: 14, icon: "bdd44353b816128934b1e84ce620cd23.png" },
+    { name: "つた", gender: "女", icon: "e2afa532337b3e211d1a7f48258004be.png" },
+    { name: "チェリーブロッサム", gender: "女", icon: "f60bde078fde171e71503cd4370d7b25.png" },
+    { name: "鳳", gender: "女", icon: "149c1a3649248ad9cfe135084dce954d.png" },
+    { name: "えび", gender: "女", icon: "15c216a87e8daed757a1bc5bfd9fa834.jpg" },
+    { gender: "女", icon: "78f930b89664e6b50be08ea2485e574c.png" },
+    { gender: "女", icon: "ec2e5be73bf5b3c5a76db96fe6eead0a.png" },
+    { gender: "女", icon: "dc13e941f078849a084fc00e09109ae7.png" },
+    { name: "レシート", gender: "女", icon: "50e1b65d68d5f69df9fe35d435fa3923.png" },
+    { gender: "女", icon: "5f6ae0bbb3816b5b18e234c40ac932b9.png" },
+    { gender: "女", icon: "40f36ece338baa27f08ea829c05282c7.png" },
+    { name: "おさぼり", gender: "女", icon: "4bcb2890bea3c7a54f8f59eb18fcb7b3.png" },
+    { name: "正気", gender: "女", icon: "63d16bb72438e15408b5dc40cbb99b92.png" },
+    { name: "ねこ(仮)", gender: "女", memo: "Discordサーバーのアイコンキャラ", icon: "e6dc2a0fc120a9f32c57179517d968f4.png" },
+    { gender: "女", icon: "d0aa91e7f58a2c94803f91aadc6cf6b3.png" },
+    { name: "ウビ", gender: "女", icon: "cc26dc4731c6f4db5b32fe8e0ec330c2.png" },
+    { name: "カサカ", gender: "男", icon: "a9db37a76545c2377d0a48f46d8a659e.png" },
+    { name: "瀬戸", gender: "男", icon: "23533047a565f99dce26152c6eca748e.png" },
+    { name: "ムスベ", gender: "女", icon: "ff397f4f0b96130d8fee032c2056d507.png" },
+    { name: "ミント", gender: "女", icon: "563a611ee710d085f51aa56d6245b68a.png" },
+    { name: "みりたりー※こいつがミリタリーではない。", gender: "女", memo: "こいつがミリタリーではない。", icon: "9207c6220b26ea2d683273d3e32484be.png" },
+    { gender: "女", icon: "c58818c664c13fe7e5520322e323fa09.png" },
+    { gender: "女", icon: "57f330daeef4655d1e139b63cc69b16f.png" },
+    { gender: "女", icon: "bdec10a37aed916649d387bdda957e71.png" },
+    { gender: "女", icon: "8242a7f4fd0ad07172dcd49109a9a417.png" },
+    { gender: "男", icon: "4de6f5601b58aef4f0ce562378879e57.png" },
+    { name: "unknown_1", gender: "女", icon: "398c4c535733488580179e3d1ef4ea14.jpg" },
+    { name: "プラチナ", gender: "女", icon: "0f1968fff87d78bf4449670697b5b921.png" },
+    { name: "ひかり", gender: "女", age: 14, icon: "9fec727060b8d41ceb47ace47ef4087b.png" },
+    { name: "修二", gender: "男", icon: "eb9d16b1b29bcf1ad9dc43a6489f2ebf.png" },
+    { name: "修二の妹", gender: "女", icon: "22d5e3c44fdd366cfd07a52bef157545.png" },
+    { name: "桐崎 おね", gender: "女", icon: "8a2924dd01e5b89d87b33c2b69c273e7.png" },
+    { name: "隊長", gender: "男", icon: "e23e77961f2741b26bac31d09afe2f3a.png" },
+    { name: "佐川", gender: "男", icon: "3e5e1e1e56bf0dec16a40bd0a8fd242e.png" }
   ];
 
+  const GYAZO_BASE = "https://i.gyazo.com/";
   const wrapper = document.getElementById("character-wrapper");
 
-  authorDataList.forEach(authorData => {
-    const section = document.createElement("section");
-    section.className = "author-section";
+  const createEl = (tag, className, text = "") => {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text) el.textContent = text;
+    return el;
+  };
 
-    const heading = document.createElement("h2");
-    heading.className = "author-title";
-    heading.id = authorData.authorId;
-    heading.textContent = authorData.authorName;
-    section.appendChild(heading);
+  const createCard = item => {
+    const card = createEl("article", "character-card");
+    const iconArea = createEl("div", "icon-area");
 
-    const grid = document.createElement("div");
-    grid.className = "character-grid";
+    if (item.icon) {
+      const img = document.createElement("img");
+      img.src = item.icon.startsWith("http") ? item.icon : GYAZO_BASE + item.icon;
+      img.alt = item.name || "キャラクターアイコン";
+      img.loading = "lazy";
+      iconArea.appendChild(img);
+    }
 
-    authorData.characters.forEach(item => {
-      const card = document.createElement("article");
-      card.className = "character-card";
+    const info = createEl("div", "character-info");
+    info.appendChild(createEl("p", "character-name", item.name || ""));
+    card.append(iconArea, info);
+    return card;
+  };
 
-      const iconArea = document.createElement("div");
-      iconArea.className = "icon-area";
+  const render = list => {
+    const grid = createEl("div", "character-grid");
+    list.forEach(item => grid.appendChild(createCard(item)));
+    wrapper.replaceChildren(grid);
+  };
 
-      if (item.icon) {
-        const img = document.createElement("img");
-        img.src = item.icon;
-        img.alt = item.name.trim() || "キャラクターアイコン";
-        img.loading = "lazy";
-        iconArea.appendChild(img);
-      }
-
-      const nameEl = document.createElement("p");
-      nameEl.className = "character-name";
-      nameEl.textContent = item.name || "";
-
-      card.appendChild(iconArea);
-      card.appendChild(nameEl);
-      grid.appendChild(card);
-    });
-
-    section.appendChild(grid);
-    wrapper.appendChild(section);
-  });
-
-  const tocToggle = document.getElementById("toc-toggle");
-  const tocPanel = document.getElementById("toc-panel");
-
-  tocToggle.addEventListener("click", () => {
-    const isOpen = tocPanel.classList.toggle("open");
-    tocToggle.setAttribute("aria-expanded", String(isOpen));
-    tocToggle.textContent = isOpen ? "閉じる ×" : "目次 ☰";
-  });
-
-  tocPanel.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      tocPanel.classList.remove("open");
-      tocToggle.setAttribute("aria-expanded", "false");
-      tocToggle.textContent = "目次 ☰";
-    });
-  });
+  render(characterList);
   </script>
 </body>
 </html>
